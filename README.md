@@ -1,5 +1,7 @@
 # Życie Produktu — wersja deweloperska
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Życie Produktu na CappySoft.pl](https://cappysoft.pl/2026/11/08/zycie-produktu/)
+
 Edukacyjna gra planszowa (przeglądarkowa) o śladzie węglowym w cyklu życia produktu i gospodarce o obiegu zamkniętym. Wiek 13–18 lat, 2–5 graczy, PL/EN, motyw jasny/ciemny.
 
 Projekt to czysty HTML + CSS + JavaScript, **bez frameworków i bez zależności**. Kod został rozdzielony z jednoplikowej wersji artefaktu na osobne pliki — działa identycznie.
