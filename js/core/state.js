@@ -34,7 +34,7 @@ const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.f
 const tok = n => `<span class="tokcount">${n}<span class="tok" aria-hidden="true">CO₂</span></span>`;
 const coinTxt = n => tr(`${n} mon.`,`${n} ${Math.abs(n)===1?"coin":"coins"}`);
 const linearPerUse = pr => pr.E+pr.P+pr.TI+pr.U+pr.L;
-function persist(){ if(S) save(K_GAME,S); }
+function persist(){ if(S && !Room.guest) save(K_GAME,S); }
 function news(){ return S && S.settings.newsOn ? (NEWS.find(n=>n.id===S.news)||NEWS[0]) : {}; }
 function newsTxt(){ const t=NEWS_TXT[S.news]||NEWS_TXT.calm; return t[lang]; }
 function nm(k){ return news()[k]||0; }

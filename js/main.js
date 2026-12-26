@@ -5,6 +5,7 @@ if(typeof document!=="undefined"){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b||b.disabled) return;
   const a=b.dataset.act;
+  if(Room.click(a,b)) return;
   switch(a){
     case "lang": setLang(b.dataset.l); break;
     case "theme": setTheme(b.dataset.t); break;
@@ -55,4 +56,5 @@ dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
 applyTheme();
 try{ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(!theme) renderChrome(); }); }catch(e){}
 render();
+Room.boot();
 }

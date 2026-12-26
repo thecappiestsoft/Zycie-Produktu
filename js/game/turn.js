@@ -45,7 +45,7 @@ function turnBody(p,pr){
       let cls=""; if(tp.sub!=="quiz"){ if(i===0) cls="right"; else if(i===tp.answer) cls="wrong"; }
       return `<button class="answer ${cls}" type="button" data-act="answer" data-a="${i}" ${tp.sub!=="quiz"?"disabled":""}>${esc(q.a[i])}</button>`;}).join("")}</div>`;
     if(tp.sub!=="quiz") h+=`<div class="result ${tp.quizOk?"good":"bad"}"><div class="big">${tp.quizOk?tr("Dobrze! −1 żeton","Correct! −1 token"):tr("Niestety nie. +1 żeton","Not quite. +1 token")}</div><p>${tp.quizOk?"":`${tr("Poprawna odpowiedź","Correct answer")}: <b>${esc(q.a[0])}</b>. `}${esc(q.why)}</p></div>`;
-    if(tp.sub==="source"){
+    if(tp.sub==="source" && !tp.done){
       h+=`<div class="cardtag">${tr("Wybierz dostawcę surowca","Choose a raw-material supplier")}</div><div class="choices three">${sourceOptions(p,pr).map(choiceBtn).join("")}</div>`;
     }
   }
@@ -92,7 +92,7 @@ function nextLabel(){
 
 function renderGame(){
   const p=S.players[S.cur], pr=prodById(p.productId);
-  if(!S.tp) beginTurn();
+  if(!S.tp){ beginTurn(); persist(); }
   const min=S.settings.minUses;
   const maxT=Math.max(1,...S.players.map(x=>x.tokens));
   const nw=newsTxt();
@@ -108,6 +108,7 @@ function renderGame(){
           <div class="who"><span class="dot" style="background:${p.color}"></span>${esc(p.name)} · ${esc(pr.name)}</div>
           <h2>${STAGES.indexOf(S.tp.stage)+1}. ${stName(S.tp.stage)}</h2>
         </div>
+        ${Room.turnBar()}
         <div class="turn-body">${turnBody(p,pr)}</div>
       </section>
       <section class="scores">

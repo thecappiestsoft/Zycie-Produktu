@@ -18,6 +18,12 @@ npm run dev          # http://localhost:5173  (npx serve)
 python3 -m http.server 5173
 ```
 
+## Gra z telefonami (dodatek)
+
+W ustawieniach wybierz „Otwórz pokój”. Plansza zostaje na wspólnym ekranie, a uczniowie dołączają kodem QR, linkiem albo kodem i trafiają do drużyn. W swojej turze drużyna głosuje na telefonach: decyduje większość, a remis rozstrzyga los. Prowadzący może zakończyć głosowanie wcześniej albo kliknąć kartę na wspólnym ekranie. Na telefonie widać jedną część naraz: Ruch, Produkt, Gracze, Plansza.
+
+Pokój wymaga internetu, ale nie kont ani nazwisk. Bez niego gra działa jak dotąd, także bez sieci. Kod: `js/room.js` (gra) i `js/core/kapi-room.js` (kopia modułu CappyRoom, nie zmieniać tutaj). Testy: `node tools/room-test.js` (potrzebny Chrome lub Edge).
+
 ## Budowanie wersji jednoplikowej
 
 ```bash

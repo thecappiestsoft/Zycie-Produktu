@@ -42,6 +42,7 @@ function renderSetup(){
       <label class="check"><input type="checkbox" id="optNews" ${setup.newsOn?"checked":""}> <span>${tr("<b>Wiadomości rundy.</b> Na początku każdej rundy losujecie wiadomość, która zmienia zasady dla wszystkich (np. zatory w żegludze, tydzień kawiarni naprawczych).",
         "<b>Round news.</b> At the start of each round you draw a news item that changes the rules for everyone (e.g. shipping congestion, repair café week).")}</span></label>
       <label class="check"><input type="checkbox" id="optCustom" ${setup.useCustom?"checked":""}> <span>${tr("Dodaj do losowania własne karty produktów","Include your own product cards in the draw")} (${custom.length})</span></label>
+      ${Room.setupHTML()}
       <button class="btn primary" type="button" data-act="draw">${tr("Losuj produkty","Draw products")}</button>
       <div class="msg err" role="status">${esc(setup.msg)}</div>
       ${renderCustomEditor()}

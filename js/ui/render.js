@@ -15,13 +15,17 @@ function renderChrome(){
     </div>
     <button class="btn small" data-act="rules" type="button">${tr("Zasady","Rules")}</button>
     <button class="btn small" data-act="cards" type="button">${tr("Karty produktów","Product cards")}</button>
-    ${S?`<button class="btn small" data-act="newgame" type="button">${tr("Nowa gra","New game")}</button>`:""}`;
+    ${Room.topHTML()}
+    ${S&&!Room.guest?`<button class="btn small" data-act="newgame" type="button">${tr("Nowa gra","New game")}</button>`:""}`;
+  Room.guestChrome();
 }
 function render(){
   renderChrome();
-  if(!S) return renderSetup();
-  if(S.phase==="draw") return renderDraw();
-  if(S.phase==="play") return renderGame();
-  if(S.phase==="end") return renderEnd();
+  if(Room.guestRender()) return;
+  if(!S) renderSetup();
+  else if(S.phase==="draw") renderDraw();
+  else if(S.phase==="play") renderGame();
+  else if(S.phase==="end") renderEnd();
+  Room.publish();
 }
 
